@@ -54,6 +54,9 @@ export function createDesk(root, signal) {
   const cobalt = get('#cobalt');
   const amber = get('#amber');
   const phone = get('.phone');
+  const record = get('.record');
+  const lighters = get('.lighters');
+  const wicks = [...lighters.querySelectorAll('button')];
   const pads = [...root.querySelectorAll('.pads button')];
   const shot = get('.shot');
   const cord = get('.ripcord');
@@ -145,7 +148,9 @@ export function createDesk(root, signal) {
   function pulse(side) {
     const speaker = get(`.speaker.${side}`);
     animate(speaker.querySelector('.cone'), { transform: ['scale(1)', 'scale(1.08)', 'scale(1)'] }, 540);
-    animate(speaker.querySelector('.wave'), { scale: [.84, 2.7], opacity: [.86, 0] }, 1100);
+    animate(speaker.querySelector('.wave'), [
+      { scale: .84, opacity: 0 }, { offset: .2, opacity: .69 }, { scale: 2.7, opacity: 0 }
+    ], 1100);
     animate(get(`.beam.${side}`), { scale: ['1', '1.65 1', '1'] }, 950);
     animate(get(`.wash.${side}`), { scale: [1, 1.25, 1] }, 1250);
   }
@@ -183,14 +188,29 @@ export function createDesk(root, signal) {
   const sides = ['left', 'right'];
   for (const side of sides) on(get(`.speaker.${side}`), 'click', () => burst([side], 54));
 
+  // A touch held across a cut can send its click to the new object under the finger.
+  for (const [area, key] of [[get('.props'), 'prop'], [charms, 'charms']]) {
+    let pressedCue;
+    on(area, 'pointerdown', () => { pressedCue = cue[key]; });
+    area.addEventListener('click', event => {
+      if (event.detail && pressedCue !== cue[key]) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, { capture: true, signal });
+  }
+
   buttons.forEach((button, index) => on(button, 'click', () => {
+    const name = cue.charms[index];
+    if (name === 'lighter') return raiseLighter(index);
     const pin = button.getBoundingClientRect();
     const frame = foil.getBoundingClientRect();
     const origin = {
       x: (pin.left + pin.width / 2 - frame.left) / frame.width,
       y: (pin.top + pin.height / 2 - frame.top) / frame.height
     };
-    if (!tv.hidden && cue.charms[index] === 'tv') setScreen(true, true);
+    if (!tv.hidden && name === 'tv') setScreen(true, true);
+    if (!record.hidden && name === 'record') flipRecord();
     button.classList.toggle('popped');
     animate(button.querySelector('svg'), { transform: ['rotate(0deg)', `rotate(${index ? -360 : 360}deg)`] }, 760);
     burst([sides[index]], 36, { origin });
@@ -202,7 +222,13 @@ export function createDesk(root, signal) {
     buttons.forEach((button, i) => {
       const name = pair[i];
       button.querySelector('.pin').setAttribute('href', `#pin-${name}`);
-      button.title = `Pop the ${sides[i]} ${name === 'tv' ? 'TV' : name}`;
+      if (name === 'lighter') {
+        button.title = `Raise the ${sides[i]} booth lighter`;
+        button.ariaPressed = wicks[i].ariaPressed;
+      } else {
+        button.title = `Pop the ${sides[i]} ${name === 'tv' ? 'TV' : name}`;
+        button.removeAttribute('aria-pressed');
+      }
       button.setAttribute('aria-label', button.title);
       button.classList.remove('popped');
       if (moving) animate(button.querySelector('svg'), { transform: ['translateY(14%) rotateY(52deg)', 'none'] }, 480);
@@ -244,10 +270,10 @@ export function createDesk(root, signal) {
     const channel = root.querySelectorAll(`:is(.beam, .wash, .gel, .speaker).${sides[i]}`);
     surfaces.set(input, [input, shot, ...channel]);
   });
-  function setLight(control) {
+  function setLight(control, targets = surfaces.get(control)) {
     const variable = control === lights ? '--level' : `--${control.id}`;
     const value = control.valueAsNumber / 100;
-    for (const surface of surfaces.get(control)) surface.style.setProperty(variable, value);
+    for (const surface of targets) surface.style.setProperty(variable, value);
   }
   for (const input of surfaces.keys()) on(input, 'input', () => setLight(input));
 
@@ -275,7 +301,7 @@ export function createDesk(root, signal) {
 
   on(phone, 'click', () => {
     phone.classList.add('answered');
-    tape.textContent = 'On the line';
+    describe(phone);
     animate(get('.signal'), { strokeDasharray: ['0 100', '100 0'] }, 780);
     pulse('left');
   });
@@ -327,6 +353,7 @@ export function createDesk(root, signal) {
 
   // Touch drags may or may not synthesize a click. Count the gesture only once.
   function onPull(button, direction, action) {
+    const prop = button.closest('[data-prop]');
     let start;
     let dragged = false;
     on(button, 'pointerdown', event => {
@@ -344,14 +371,42 @@ export function createDesk(root, signal) {
       if (!button.hasPointerCapture(event.pointerId)) return;
       const distance = (event.clientY - start) * direction;
       dragged = Math.abs(distance) >= 12;
-      if (distance >= 12) action();
+      if (!prop.hidden && distance >= 12) action(true);
     });
     on(button, 'lostpointercapture', () => button.style.removeProperty('--pull'));
     on(button, 'click', event => {
-      if (!dragged || event.detail === 0) action();
+      if (!prop.hidden && (!dragged || event.detail === 0)) action();
       dragged = false;
     });
   }
+
+  function setPlatinum(platinum) {
+    record.ariaPressed = String(platinum);
+    get('#pin-record').setAttribute('fill', platinum ? 'url(#pin-silver)' : 'url(#pin-gold)');
+  }
+
+  function flipRecord() {
+    setPlatinum(record.ariaPressed !== 'true');
+    describe(record);
+  }
+  onPull(record, -1, flipRecord);
+
+  function raiseLighter(i, flick = false) {
+    const wick = wicks[i];
+    const raised = flick || wick.ariaPressed !== 'true';
+    buttons[i].ariaPressed = wick.ariaPressed = String(raised);
+    describe(lighters);
+    const embers = wick.querySelector('.embers');
+    if (raised) {
+      pulse(sides[i]);
+      // Lift toward the flame tip without pushing it behind the player on phones.
+      animate(buttons[i].querySelector('svg'), { transform: ['none', 'translateY(-9%) scale(.82)', 'none'] }, 620);
+      animate(embers, [
+        { scale: .26, opacity: 0 }, { scale: .92, opacity: .94, offset: .5 }, { scale: 1.27, opacity: 0 }
+      ], 620);
+    } else accents.get(embers)?.cancel();
+  }
+  wicks.forEach((wick, i) => onPull(wick, -1, flick => raiseLighter(i, flick)));
 
   onPull(shot, -1, () => {
     shot.classList.add('made');
@@ -379,13 +434,35 @@ export function createDesk(root, signal) {
     burst(sides, 30);
   });
 
+  function describe(prop) {
+    let { note, hint: tip } = prop.dataset;
+    if (prop === phone && phone.classList.contains('answered')) note = 'On the line';
+    if (prop === record && record.ariaPressed === 'true') {
+      note = 'Platinum!';
+      tip = 'Flip it back to gold';
+    }
+    if (prop === lighters) {
+      const raised = wicks.filter(wick => wick.ariaPressed === 'true').length;
+      if (raised === 1) tip = 'Raise the other lighter';
+      if (raised === 2) {
+        note = 'Sky high!';
+        tip = 'Tap to lower a flame';
+      }
+    }
+    if (prop === cord && catches === 3) tip = 'Pull or tap for stars';
+    tape.textContent = note;
+    hint.textContent = tip;
+    if (prop === pocket) showSignal();
+  }
+
   function show(id) {
-    const prop = props.find(item => item.dataset.prop === id);
+    const prop = get(`[data-prop~="${id}"]`);
     const focusInside = get('.props').contains(document.activeElement);
     for (const item of props) item.hidden = item !== prop;
-    tape.textContent = prop.dataset.note;
-    hint.textContent = prop === cord && catches === 3 ? 'Pull or tap for stars' : prop.dataset.hint;
-    if (prop === pocket) showSignal();
+    if (prop === lighters) {
+      [cobalt, amber].forEach((input, i) => setLight(input, [wicks[i], buttons[i]]));
+    }
+    describe(prop);
     if (focusInside) (prop.querySelector('button, input') ?? prop).focus({ preventScroll: true });
     if (root.classList.contains('running')) animate(prop, { translate: ['0 8px', '0'] }, 470);
   }
@@ -394,6 +471,8 @@ export function createDesk(root, signal) {
     stop();
     cue = undefined;
     charms.hidden = drift.hidden = true;
+    setPlatinum(false);
+    for (const wick of wicks) wick.ariaPressed = 'false';
     catches = 0;
     showSignal();
     tv.classList.remove('struck');

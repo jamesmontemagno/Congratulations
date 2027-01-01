@@ -8,6 +8,9 @@ const post = 'Post Malone';
 const quavo = 'Quavo';
 const call = ['phone', 'tv'];
 const rewind = ['record', 'tv'];
+const recordFlip = 35.1;
+const postShot = 76.0;
+const lightersUp = 84.0;
 const phonePlay = 170.2;
 
 // Approximate cut-in and cut-out times of the slow-motion confetti, not the title drops.
@@ -29,12 +32,13 @@ export const scenes = [
   },
   {
     id: 'chorus1', name: 'Chorus I', lead: post, drop: 37.1,
+    props: [{ id: 'chorus1', name: 'Pick up' }, { id: 'record', name: 'Go platinum', start: recordFlip }],
     lines: [
       [21.6, 'My mama called, seen you on TV, son', call],
       [25.5, 'Said shit done changed ever since we was on'],
       [29.4, 'I dreamed it all ever since I was young'],
       [33.3, "They said I wouldn't be nothing"],
-      [35.1, 'Now they always say, "Congratulations" (Uh, uh, uh)', ['record', 'ring']],
+      [recordFlip, 'Now they always say, "Congratulations" (Uh, uh, uh)', ['record', 'ring']],
       [39.1, 'Worked so hard, forgot how to vacation (Uh-huh)'],
       [42.5, "They ain't never had the dedication (Uh, uh)"],
       [46.3, "People hatin', say we changed and look, we made it (Uh, uh)"],
@@ -43,6 +47,11 @@ export const scenes = [
   },
   {
     id: 'post', name: "Post's verse", lead: post,
+    props: [
+      { id: 'post', name: 'Mix the lights' },
+      { id: 'basketball', name: 'Take a shot', start: postShot },
+      { id: 'lighters', name: 'Lighters up', start: lightersUp }
+    ],
     lines: [
       [52.6, 'They was never friendly, yeah', ['key', 'record']],
       [54.0, "Now I'm jumping out the Bentley, yeah"],
@@ -54,12 +63,12 @@ export const scenes = [
       [66.1, "But they didn't know me last year, yeah"],
       [68.1, 'Everyone wanna act like they important (Yeah-yeah-yeah, yeah-yeah-yeah)'],
       [72.1, 'But all that mean nothing when I saw my dough, yeah (Yeah-yeah-yeah, yeah-yeah-yeah)'],
-      [76.0, "Everyone countin' on me drop the ball, yeah (Yeah-yeah-yeah, yeah-yeah-yeah)", ['basketball', 'cash']],
+      [postShot, "Everyone countin' on me drop the ball, yeah (Yeah-yeah-yeah, yeah-yeah-yeah)", ['basketball', 'cash']],
       [79.9, "Everything custom like I'm at the border, yeah, yeah"],
-      [84.0, 'If you fuck with winning, put your lighters to the sky', ['lighter', 'lighter']],
+      [lightersUp, 'If you fuck with winning, put your lighters to the sky', ['lighter', 'lighter']],
       [87.6, 'How could I make cents when I got millions on my mind?'],
       [91.4, 'Coming with that bullshit, I just put it to the side'],
-      [95.4, 'Balling since a baby, they could see it in my eye', ['basketball', 'ring']]
+      [95.4, 'Balling since a baby, they could see it in my eye']
     ]
   },
   {

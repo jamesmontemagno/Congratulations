@@ -1,6 +1,6 @@
 # Congratulations: After-Hours Studio
 
-An unofficial interactive tribute to **Congratulations** by Post Malone featuring Quavo. The [official music video](https://www.youtube.com/watch?v=SC4xMk98Pdc) plays in the booth. The desk, lighting and lyrics follow the video clock. The colors you mix during Post's verse come back in the final confetti shower.
+An unofficial interactive tribute to **Congratulations** by Post Malone featuring Quavo. The [official music video](https://www.youtube.com/watch?v=SC4xMk98Pdc) plays in the booth. The desk, lighting and lyrics follow the video clock. The colors you mix during Post's verse light the flames and come back in the final confetti shower.
 
 ## Play the show
 
@@ -9,10 +9,13 @@ An unofficial interactive tribute to **Congratulations** by Post Malone featurin
 - **Explicit lyrics** appear one line at a time. **Full lyrics** opens the complete reading view. **Hide lyrics** hides both views without changing the player's audio or captions.
 - The room starts still. In **Malone Mode**, strips of confetti drift around the booth during the slow-motion shots. **Low Effects** stops the sweeps and drifting paper and reduces the bursts. System reduced motion takes priority and uses still feedback instead of moving effects.
 
-Turn the light dial, answer the phone, ride the cobalt and amber faders, tap the two voice pads, flick the ball through the ring, pull the confetti cord, then stamp the title. Look for the little chrome objects that float into the booth with the lyrics. Tap one to spin it and pop confetti. All interactions are optional. Tap instead of dragging, or use Tab, arrow keys for sliders and Space/Enter for buttons.
+Turn the light dial, answer the phone, tap the voice pads, pull the confetti cord, then stamp the title. Most floating objects spin and pop confetti when tapped. All interactions are optional. Tap instead of dragging, or use Tab, arrow keys for sliders and Space/Enter for buttons.
 
-Two extra moments on the desk:
+A few moments to try on the desk:
 
+- **0:35, Go platinum.** The ringing phone gives way to a gold record just before the first title burst. Flick up or tap to flip it to platinum and back. The floating records match your choice.
+- **1:16, Take a shot.** Flick the ball through the ring when Post sings about dropping it. The same hoop returns during Quavo's verse.
+- **1:24, Lighters up.** Mix cobalt and amber on the faders starting at 0:52. Flick up or tap each lighter to raise a flame in that color, or tap its twin in the booth. Tap again to lower it.
 - **1:40, TV smash.** Tap the studio TV or the floating TV. Hands-free, the screen cracks at about 1:43. The floating TV comes back together around 3:38 as the shot runs in reverse.
 - **2:50, Star chase.** Catch the star on Quavo's phone three times to fill the signal bars. Stars appear on the ripcord and join the final confetti burst in your light mix. Pause to take your time; catches survive a seek. With reduced motion the target stays put.
 
@@ -33,7 +36,7 @@ Open [localhost:5189](http://localhost:5189/). Use a browser with WebAssembly an
 - A third entry on a line, e.g. `['phone', 'tv']`, changes the left and right charms until the next pair. Give every section an opening pair. Names match the `pin-` artwork in [StudioCharms.razor](CongratulationsApp/Pages/StudioCharms.razor).
 - [congrats.js](CongratulationsApp/wwwroot/js/congrats.js) follows the YouTube IFrame API clock or, only in silent mode, a local clock. Seeking restores the active line, prop and charms without firing missed drops. [desk.js](CongratulationsApp/wwwroot/js/desk.js) aligns the speaker and charm animations to that clock and playback speed using an estimated 1.949 seconds per measure. It never analyzes or alters YouTube audio. The light faders crossfade fixed tints; beats move the objects, not the brightness of the whole room.
 - `showers` lists approximate `[start, end)` intervals observed in the official cut, separate from the three title bursts. Paper turns and falls with the beat clock, freezes on pause and uses the light mix during the final chorus.
-- [Home.razor](CongratulationsApp/Pages/Home.razor) and [StudioProps.razor](CongratulationsApp/Pages/StudioProps.razor) define the stage and controls. Desk cues default to the scene ID and start; a scene's optional `props` list can change the control partway through without changing the lyric or section. These IDs match `data-prop` and populate the silent jump menu. Keep artwork and particles behind the unobstructed player.
+- [Home.razor](CongratulationsApp/Pages/Home.razor) and [StudioProps.razor](CongratulationsApp/Pages/StudioProps.razor) define the stage and controls. Desk cues default to the scene ID and start; a scene's optional `props` list can change the control partway through without changing the lyric or section. Use unique IDs for the silent jump menu. A control can list multiple space-separated IDs in `data-prop` to appear at different points in the song. Keep artwork and particles behind the unobstructed player.
 
 Run the timeline checks with Node.js:
 

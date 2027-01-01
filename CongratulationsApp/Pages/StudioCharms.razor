@@ -12,7 +12,7 @@
                 <stop offset=".65" stop-color="#ffb22e" /><stop offset="1" stop-color="#ffdf94" />
             </linearGradient>
             <path id="pin-star" d="M0-16Q1-2 13 0Q1 2 0 16Q-1 2-13 0Q-1-2 0-16Z" stroke="none" />
-            <g id="pin-record">
+            <g id="pin-record" fill="url(#pin-gold)">
                 <circle cx="50" cy="50" r="37" />
                 <path fill="#fff" opacity=".57" stroke="none" d="M50 50 21 29Q30 18 42 15L58 85Q74 81 79 71Z" />
                 <g fill="none" stroke-width="1.2" opacity=".6">
@@ -68,11 +68,19 @@
                 <path d="M56 38C47 32 39 41 50 44S53 56 44 50M50 33V55" fill="none" stroke="white" stroke-width="2.5" />
             </g>
             <g id="pin-lighter">
-                <path d="M56 30Q47 25 54 16L60 6Q72 28 61 31" fill="url(#pin-gold)" stroke="#ff7d33" />
-                <rect x="45" y="31" width="27" height="19" rx="3" /><path d="M52 37H53M58 41H59M64 37H65" stroke-width="3" />
-                <path d="M39 46 18 62 6 47Q3 43 7 40L31 22Q34 20 38 23L49 37Z" />
-                <rect x="36" y="45" width="44" height="41" rx="5" />
-                <use href="#pin-star" x="58" y="66" fill="#1b2237" />
+                <g class="flame" stroke="none">
+                    <path fill="currentColor" d="M57 36C36 27 57 15 57 1C69 12 74 28 57 36Z" />
+                    <path fill="#fffbde" d="M57 33Q46 26 58 13Q66 27 57 33Z" />
+                </g>
+                <circle cx="74" cy="42" r="7" /><circle cx="74" cy="42" r="2.2" fill="#303442" />
+                <rect x="47" y="32" width="21" height="23" rx="3" />
+                <path d="M52 37h1m9 0h1m-6 5h1M52 47h1m9 0h1" stroke-width="2.5" />
+                <path d="M42 50 25 70 12 59Q8 55 12 50L31 28Q34 24 39 28L50 38Z" />
+                <path d="M13 55 35 29M24 65 44 41" stroke="white" opacity=".6" />
+                <rect x="39" y="49" width="44" height="43" rx="5" />
+                <path d="M42 85V54Q42 52 45 52H79M78 89H47" fill="none" stroke="white" opacity=".63" />
+                <circle cx="61" cy="71" r="13" fill="#171927" stroke="#e6edff" />
+                <use href="#pin-star" transform="translate(61 71) scale(.68)" fill="currentColor" />
             </g>
             <g id="pin-basketball">
                 <circle cx="50" cy="50" r="36" fill="url(#pin-gold)" />

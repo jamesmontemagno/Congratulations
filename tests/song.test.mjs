@@ -61,6 +61,30 @@ test('desk jumps land on the matching song moment without adding lyric sections'
   assert.equal(at(177.4).prop, 'chorus3');
 });
 
+test('the phone and mixer hand off on the lyrics without moving the first burst', () => {
+  const at = createTimeline();
+  assert.equal(at(35).prop, 'chorus1');
+  const record = at(35.1, true);
+  assert.equal(record.prop, 'record');
+  assert.ok(record.charms.includes('record'));
+  assert.equal(record.drop, false);
+  at(37);
+  assert.equal(at(37.1, true).drop, true);
+
+  assert.equal(at(52.6).prop, 'post');
+  assert.equal(at(75.9).prop, 'post');
+  const shot = at(76, true);
+  assert.equal(shot.prop, 'basketball');
+  assert.match(shot.line[1], /drop the ball/);
+  const flames = at(84);
+  assert.equal(flames.prop, 'lighters');
+  assert.match(flames.line[1], /lighters to the sky/);
+  assert.deepEqual(flames.charms, ['lighter', 'lighter']);
+  assert.deepEqual(at(99.9).charms, flames.charms);
+  assert.equal(at(83.9).prop, 'basketball');
+  assert.equal(at(69).prop, 'post');
+});
+
 test('video cuts restore drifting paper and broken glass even on paused or backward seeks', () => {
   const at = createTimeline();
   const first = at(42).shower;

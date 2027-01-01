@@ -86,6 +86,11 @@
   transform: translateY(-.2em) rotate(45deg);
 }
 .instructions { display: grid; justify-items: center; justify-self: start; position: relative; text-align: center; }
+.props:has(:is(.record, .lighters):not([hidden])) + .instructions {
+  width: min(100%, clamp(10.25rem, 16vw, 14rem));
+  justify-self: center;
+  justify-items: stretch;
+}
 .instructions svg { position: absolute; width: 3.7rem; height: auto; right: 104%; top: 28%; stroke-width: 3; color: #e9e7e4; pointer-events: none; }
 .tape {
   display: inline-block;
@@ -108,8 +113,8 @@
 }
 .props :is(input, button) { touch-action: manipulation; }
 .props button:hover { filter: brightness(1.15); }
-.props :is(.shot, .ripcord, .dial) { touch-action: none; cursor: grab; }
-.props :is(.shot, .ripcord, .dial):active { cursor: grabbing; }
+.props :is(.dial, .record, .shot, .lighter, .ripcord) { touch-action: none; cursor: grab; }
+.props :is(.dial, .record, .shot, .lighter, .ripcord):active { cursor: grabbing; }
 
 .dial {
   position: relative;
@@ -166,6 +171,45 @@
   }
 }
 
+.record {
+  width: min(89%, var(--desk-height) - 2.1rem, 12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  perspective: 28rem;
+}
+.disc {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  translate: 0 var(--pull, 0px);
+}
+.record[aria-pressed="true"] .disc { transform: rotateX(180deg); }
+/* Keep the correct face on top when WebKit flattens the disc in a snapshot. */
+.record[aria-pressed="false"] .gold { z-index: 1; }
+.grooves {
+  --foil: #f4ab32;
+  --shine: #fff7c5;
+  --shade: #874516;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  color: var(--shine);
+  background: radial-gradient(closest-side, transparent 57%, #09091770 58%, transparent 59% 81%, #09091770 82%, transparent 83%),
+              repeating-radial-gradient(#ffffff26, #10081c2e 1px, transparent 2.5px),
+              repeating-conic-gradient(from 23deg, var(--shade), var(--foil) 33deg, var(--shine) 42deg, var(--shade) 74deg, var(--foil) 102deg, var(--shine) 119deg, var(--foil) 142deg, var(--shade) 180deg);
+  box-shadow: inset 0 0 0 2px var(--shine), inset 0 0 0 4px #0a09193f, 0 6px 12px #030308c9;
+}
+.grooves.platinum {
+  transform: rotateX(180deg);
+  --foil: #aec4e5;
+  --shine: #f2fdff;
+  --shade: #454f74;
+}
+
 .faders, .pads { display: flex; justify-content: center; gap: 6%; width: min(92%, 12.5rem); }
 .faders label, .pads button {
   flex: 1;
@@ -208,6 +252,33 @@
   background: linear-gradient(transparent 44%, #151620 45% 54%, transparent 55%), var(--metal);
   box-shadow: 0 5px 6px #000a;
 }
+.lighters {
+  display: flex;
+  gap: 4%;
+  width: min(98%, 18rem, (var(--desk-height) - 1.5rem) * 1.54);
+}
+.lighter { width: 48%; border-radius: .6rem; }
+.lighter svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 5px #03050bcc);
+  scale: var(--side) 1;
+  rotate: calc(var(--side) * -11deg);
+  translate: 0 var(--pull, 0px);
+}
+.lighter[aria-pressed="true"] svg { rotate: 0deg; translate: 0 calc(var(--pull, 0px) - 7%); }
+.lighter, .lit .charm[aria-pressed] { color: color-mix(in srgb, var(--lamp) calc(85% * var(--mix)), #fff9dd); }
+.charm.right .pin[href="#pin-lighter"] { transform: translateX(100px) scaleX(-1); }
+:is(.lighter, .charm)[aria-pressed="true"] { --fire: 1; }
+.flame { opacity: var(--fire, 0); filter: drop-shadow(0 1px 5px currentColor); }
+.embers { opacity: 0; transform-origin: 57px 33px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx="full"] .disc { transition: transform .68s cubic-bezier(.22,.72,.25,1), translate .24s ease-out; }
+  [data-fx="full"] .lighter svg { transition: rotate .32s ease-out, translate .32s ease-out; }
+}
+
 .television {
   width: min(90%, 13rem, (var(--desk-height) - 1.5rem) * 1.1);
   color: #d3fbff;
@@ -346,6 +417,7 @@
 .stamped span { display: none; }
 
 @media (min-width: 761px) {
+  .lighters { max-width: calc(100% - 4rem); }
   .pocket { max-width: 60%; }
 }
 @media (max-width: 950px) {

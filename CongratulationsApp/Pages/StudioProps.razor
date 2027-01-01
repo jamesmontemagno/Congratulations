@@ -26,9 +26,36 @@
         </svg>
     </button>
 
-    <div class="faders" data-prop="post" data-note="Mix the lights" data-hint="Slide to color the finale" hidden>
+    <button class="record" type="button" data-prop="record" data-note="Go platinum" data-hint="Flick up or tap to flip" aria-label="Flip the record to platinum" aria-pressed="false" aria-describedby="action-hint" hidden>
+        <span class="disc" aria-hidden="true">
+            @foreach (var metal in new[] { "gold", "platinum" })
+            {
+                <svg class="grooves @metal" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="50" r="17" fill="#151721" stroke="currentColor" />
+                    <circle cx="50" cy="50" r="14.5" fill="none" stroke="currentColor" stroke-width=".5" />
+                    <use href="#pin-star" transform="translate(50 50) scale(.79)" />
+                    <circle cx="50" cy="50" r="2" fill="#07080c" />
+                    <use href="#pin-star" transform="translate(23 16) scale(.45)" fill="white" />
+                </svg>
+            }
+        </span>
+    </button>
+
+    <div class="faders" data-prop="post" data-note="Mix the lights" data-hint="Color your flames and finale" hidden>
         <label>Cobalt<input id="cobalt" type="range" min="0" max="100" value="83" aria-label="Cobalt light level" /></label>
         <label>Amber<input id="amber" type="range" min="0" max="100" value="66" aria-label="Amber light level" /></label>
+    </div>
+
+    <div class="lighters" data-prop="lighters" data-note="Lighters up" data-hint="Flick up or tap to light" hidden>
+        @foreach (var side in new[] { "left", "right" })
+        {
+            <button class="lighter @side" type="button" aria-label="Raise the @side lighter" aria-pressed="false">
+                <svg viewBox="9 -4 82 102" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="#pin-lighter" fill="url(#pin-silver)" stroke="#131723" stroke-width="1.5" />
+                    <path class="embers" fill="none" stroke="currentColor" stroke-width="2" d="M36 21l-5-3M41 12l-3-5M51 5l-1-4M73 9l3-5M81 17l4-2M78 26h3" />
+                </svg>
+            </button>
+        }
     </div>
 
     <button class="television" type="button" data-prop="tv" data-note="Smash it!" data-hint="Tap the TV screen" aria-label="Smash the studio TV" hidden>
@@ -46,7 +73,7 @@
         <button type="button" aria-label="Send Quavo's light wave">Quavo</button>
     </div>
 
-    <button class="shot" type="button" data-prop="quavo" data-note="Take a shot" data-hint="Flick up or tap the ball" aria-label="Throw the ball through the ring" hidden>
+    <button class="shot" type="button" data-prop="basketball quavo" data-note="Take a shot" data-hint="Flick up or tap the ball" aria-label="Throw the ball through the ring" hidden>
         <span class="hoop"></span><span class="ball"></span>
     </button>
 
