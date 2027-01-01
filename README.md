@@ -4,12 +4,12 @@ An unofficial interactive tribute to **Congratulations** by Post Malone featurin
 
 ## Play the show
 
-- **Load video** connects to YouTube. Press Play in the player; use its controls to pause, seek, change speed or turn on captions. If the embed fails, retry, open the video on YouTube, or continue silently from the last known position.
+- **Load video** connects to YouTube. Press Play in the player; use its controls to pause, seek, change speed or turn on captions. YouTube may hide some controls in the smaller player on phones. If the embed fails, retry, open the video on YouTube, or continue silently from the last known position.
 - **Explore silently** runs the same 3:47 sequence locally, without audio or a connection to YouTube. Scrub the timeline or open the orange section display on the desk to jump straight to a section or game. **Replay** resets the desk, light mix and game progress.
 - **Explicit lyrics** appear one line at a time. **Full lyrics** opens the complete reading view. **Hide lyrics** hides both views without changing the player's audio or captions.
 - The room starts still. In **Malone Mode**, strips of confetti drift around the booth during the slow-motion shots. **Low Effects** stops the sweeps and drifting paper and reduces the bursts. System reduced motion takes priority and uses still feedback instead of moving effects.
 
-Turn the light dial, answer the phone, tap the voice pads, pull the confetti cord, then stamp the title. Most floating objects spin and pop confetti when tapped. All interactions are optional. Tap instead of dragging, or use Tab, arrow keys for sliders and Space/Enter for buttons.
+Tap either speaker to fire confetti from that side of the booth, even while watching the video on a phone. Turn the light dial, answer the phone, tap the voice pads, pull the confetti cord, then stamp the title. Most floating objects spin and pop confetti when tapped. All interactions are optional. Tap instead of dragging, or use Tab, arrow keys for sliders and Space/Enter for buttons.
 
 A few moments to try on the desk:
 
