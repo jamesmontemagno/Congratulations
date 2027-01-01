@@ -1,0 +1,107 @@
+<div class="props">
+    <label class="dial" data-prop="intro" data-note="Light it up" data-hint="Drag or tap the dial">
+        <span class="knob"></span>
+        <input id="lights" type="range" min="0" max="100" value="42" aria-label="Studio lights" />
+    </label>
+
+    <button class="phone" type="button" data-prop="chorus1" data-note="Pick up" data-hint="Tap the phone" aria-label="Answer the studio phone" hidden>
+        <svg viewBox="0 0 224 136" aria-hidden="true">
+            <defs>
+                <linearGradient id="enamel" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stop-color="#ffb996" /><stop offset=".18" stop-color="#fb6036" />
+                    <stop offset=".47" stop-color="#aa290f" /><stop offset=".7" stop-color="#fa6736" />
+                    <stop offset="1" stop-color="#761805" />
+                </linearGradient>
+                <path id="cable" pathLength="100" d="M190 60 Q226 118 167 106 q-17-3-7-21 q13-8 7 10 q-12 19-23 7 q-7-14 1-19 q12-4 6 12 q-12 19-23 7 q-7-14 1-19 q12-4 6 12 q-12 19-23 7 q-7-14 1-19 q12-4 6 12 Q106 120 20 116" />
+            </defs>
+            <use href="#cable" stroke="#090a0e" stroke-width="7" />
+            <use href="#cable" stroke="#777982" stroke-width="2" />
+            <use href="#cable" class="signal" stroke-width="3" />
+            <g class="handset">
+                <path fill="url(#enamel)" stroke="#511309" d="M16 62 Q9 23 38 18 Q112 1 186 18 Q215 23 208 62 L155 57 Q154 37 145 36 Q112 32 79 36 Q70 37 69 57 Z" />
+                <path stroke="#ffb19b" d="M27 31 Q60 9 159 18 M19 48v6 M199 33q5 7 4 19" />
+                <rect fill="url(#enamel)" stroke="#611b08" x="12" y="54" width="59" height="17" rx="5" transform="rotate(-6 42 62)" />
+                <rect fill="url(#enamel)" stroke="#611b08" x="153" y="54" width="59" height="17" rx="5" transform="rotate(6 182 62)" />
+            </g>
+        </svg>
+    </button>
+
+    <button class="record" type="button" data-prop="record" data-note="Go platinum" data-hint="Flick up or tap to flip" aria-label="Flip the record to platinum" aria-pressed="false" aria-describedby="action-hint" hidden>
+        <span class="disc" aria-hidden="true">
+            @foreach (var metal in new[] { "gold", "platinum" })
+            {
+                <svg class="grooves @metal" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="50" r="17" fill="#151721" stroke="currentColor" />
+                    <circle cx="50" cy="50" r="14.5" fill="none" stroke="currentColor" stroke-width=".5" />
+                    <use href="#pin-star" transform="translate(50 50) scale(.79)" />
+                    <circle cx="50" cy="50" r="2" fill="#07080c" />
+                    <use href="#pin-star" transform="translate(23 16) scale(.45)" fill="white" />
+                </svg>
+            }
+        </span>
+    </button>
+
+    <div class="faders" data-prop="post" data-note="Mix the lights" data-hint="Color your flames and finale" hidden>
+        <label>Cobalt<input id="cobalt" type="range" min="0" max="100" value="83" aria-label="Cobalt light level" /></label>
+        <label>Amber<input id="amber" type="range" min="0" max="100" value="66" aria-label="Amber light level" /></label>
+    </div>
+
+    <div class="lighters" data-prop="lighters" data-note="Lighters up" data-hint="Flick up or tap to light" hidden>
+        @foreach (var side in new[] { "left", "right" })
+        {
+            <button class="lighter @side" type="button" aria-label="Raise the @side lighter" aria-pressed="false">
+                <svg viewBox="9 -4 82 102" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="#pin-lighter" fill="url(#pin-silver)" stroke="#131723" stroke-width="1.5" />
+                    <path class="embers" fill="none" stroke="currentColor" stroke-width="2" d="M36 21l-5-3M41 12l-3-5M51 5l-1-4M73 9l3-5M81 17l4-2M78 26h3" />
+                </svg>
+            </button>
+        }
+    </div>
+
+    <button class="television" type="button" data-prop="tv" data-note="Smash it!" data-hint="Tap the TV screen" aria-label="Smash the studio TV" hidden>
+        <svg viewBox="2 3 96 87" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#pin-tv" fill="url(#pin-silver)" stroke="#131723" stroke-width="1.5" />
+            <g class="shards" fill="url(#pin-silver)" stroke="#d9faff" stroke-width=".65">
+                <path d="M23 26 12 12 25 18ZM37 17 44 7 42 24ZM71 33 88 21 76 37ZM59 66 72 81 58 74ZM21 69 15 79 12 73ZM20 43 3 42 12 37Z" />
+                <path d="M52 28 60 14M75 54 91 51M6 61 11 60M34 81 36 74" stroke-width="1.6" />
+            </g>
+        </svg>
+    </button>
+
+    <div class="pads" data-prop="chorus2" data-note="Call &amp; echo" data-hint="Tap either light pad" hidden>
+        <button type="button" aria-label="Send Post's light wave">Post</button>
+        <button type="button" aria-label="Send Quavo's light wave">Quavo</button>
+    </div>
+
+    <button class="shot" type="button" data-prop="basketball quavo" data-note="Take a shot" data-hint="Flick up or tap the ball" aria-label="Throw the ball through the ring" hidden>
+        <span class="hoop"></span><span class="ball"></span>
+    </button>
+
+    <div class="pocket" data-prop="pocket" data-note="Star chase" data-hint="Tap the star 3 times" hidden>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="catch" type="button" aria-label="Catch star 1 of 3">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="#ffd463" stroke="#fff2c0" stroke-linejoin="round" stroke-width="4">
+                    <path id="caught-star" d="M32 5 40 23 60 26 45 39 49 58 32 48 15 58 19 39 4 26 24 23Z" />
+                </g>
+                <path fill="#fff9da" d="M32 5V34L24 23ZM4 26 32 34 19 39ZM32 34 40 23 60 26Z" />
+                <path fill="#e88114" d="M32 34 45 39 49 58ZM15 58 32 34V48Z" />
+            </svg>
+        </button>
+        <span class="visually-hidden" role="status"></span>
+    </div>
+
+    <button class="ripcord" type="button" data-prop="chorus3" data-note="Let it rain" data-hint="Pull down or tap for confetti" aria-label="Pull the confetti cord" hidden>
+        <span class="handle">
+            <span class="grip">
+                <svg viewBox="0 0 204 64" aria-hidden="true" fill="#332133">
+                    <use href="#caught-star" /><use href="#caught-star" x="70" /><use href="#caught-star" x="140" />
+                </svg>
+            </span>
+        </span>
+    </button>
+
+    <button class="stamp" type="button" data-prop="outro" data-note="Seal it" data-hint="Tap to stamp the title" aria-label="Stamp Congratulations into the desk" hidden>
+        <span>Press</span><img src="congratulations.webp" width="2500" height="534" alt="" />
+    </button>
+</div>
