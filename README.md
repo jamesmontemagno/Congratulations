@@ -1,142 +1,52 @@
-# 🎉 Congratulations
+# Congratulations: After-Hours Studio
 
-> **A stunning animated lyrics experience celebrating success**
+An unofficial interactive tribute to **Congratulations** by Post Malone featuring Quavo. The [official music video](https://www.youtube.com/watch?v=SC4xMk98Pdc) plays in the booth. The desk, lighting and lyrics follow the video clock. The colors you mix during Post's verse come back in the final confetti shower.
 
-Experience the iconic lyrics of "Congratulations" brought to life with mesmerizing animations, gradient text effects, confetti bursts, and a trippy animated background that will blow your mind.
+## Play the show
 
-## ✨ Features
+- **Load video** connects to YouTube. Press Play in the player; use its controls to pause, seek, change speed or turn on captions. If the embed fails, retry, open the video on YouTube, or continue silently from the last known position.
+- **Explore silently** runs the same 3:47 sequence locally, without audio or a connection to YouTube. Scrub the timeline or open the orange section display on the desk to jump straight to a section or game. **Replay** resets the desk, light mix and game progress.
+- **Explicit lyrics** appear one line at a time. **Full lyrics** opens the complete reading view. **Hide lyrics** hides both views without changing the player's audio or captions.
+- The room starts still. In **Malone Mode**, strips of confetti drift around the booth during the slow-motion shots. **Low Effects** stops the sweeps and drifting paper and reduces the bursts. System reduced motion takes priority and uses still feedback instead of moving effects.
 
-- **🌟 Dual Effect Modes**: Switch between low-impact and intense "Malone Mode" effects
-- **✨ Low Effects Mode** (Default): Gentle starry background with subtle animations for performance and accessibility
-- **🌈 Malone Mode**: Full psychedelic experience with multi-layered animated gradients, color cycling, and intense visual effects
-- **📝 Sequential Lyric Animation**: Each line fades in dramatically with perfect timing
-- **🎊 Interactive Confetti**: Click or tap anywhere to trigger confetti bursts (reduced intensity in low effects mode)
-- **✨ Parallax Sparkles**: Mouse-reactive twinkling stars that follow your cursor
-- **🎨 Gradient Text Effects**: Animated rainbow text with shimmer effects on key lines
-- **📱 Responsive Design**: Works beautifully on desktop, tablet, and mobile
-- **♿ Accessibility**: Respects `prefers-reduced-motion` and provides low-impact default experience
-- **⚡ Blazor WebAssembly**: Built with cutting-edge .NET technology
+Turn the light dial, answer the phone, ride the cobalt and amber faders, tap the two voice pads, flick the ball through the ring, pull the confetti cord, then stamp the title. Look for the little chrome objects that float into the booth with the lyrics. Tap one to spin it and pop confetti. All interactions are optional. Tap instead of dragging, or use Tab, arrow keys for sliders and Space/Enter for buttons.
 
-## 🚀 Live Demo
+Two extra moments on the desk:
 
-Experience it yourself: [Coming Soon]
+- **1:40, TV smash.** Tap the studio TV or the floating TV. Hands-free, the screen cracks at about 1:43. The floating TV comes back together around 3:38 as the shot runs in reverse.
+- **2:50, Star chase.** Catch the star on Quavo's phone three times to fill the signal bars. Stars appear on the ripcord and join the final confetti burst in your light mix. Pause to take your time; catches survive a seek. With reduced motion the target stays put.
 
-## 🎵 Lyrics
+## Run locally
 
-*"My momma called, see you on TV, son  
-Said shit done changed ever since we was on  
-I dreamed it all ever since I was young  
-They said I would be nothing  
-**Now they always say, Congratulations**  
-Worked so hard, forgot how to vacation  
-They ain't never had the dedication  
-People hatin', say we changed and, look, we made it  
-**Yeah, we made it**"*
+Use a .NET SDK that supports `net9.0`. No backend, API key or npm install is needed.
 
-## 🛠️ Tech Stack
-
-- **Framework**: Blazor WebAssembly (.NET 9)
-- **Styling**: CSS3 with advanced animations and effects
-- **Interactivity**: Vanilla JavaScript for confetti and sparkle systems
-- **Assets**: Custom SVG favicon with generated PNG variants
-
-## 🏃‍♂️ Running Locally
-
-```bash
-# Clone the repository
-git clone https://github.com/jamesmontemagno/congratulations.git
-cd congratulations
-
-# Build and run
+```sh
 dotnet build
-dotnet run --project CongratulationsApp
-
-# Open browser to http://localhost:5189
+dotnet run --project CongratulationsApp --no-build --launch-profile http
 ```
 
-## 🎨 Customization
+Open [localhost:5189](http://localhost:5189/). Use a browser with WebAssembly and HTML5 video support. Content blockers, browser codecs, region restrictions, or a missing HTTP referrer can prevent embedded playback.
 
-### Animation Timing
-Adjust lyric reveal timing in `wwwroot/css/congrats.css`:
-```css
-.lyrics.play .line-1 { animation-delay: 0.5s; }
-.lyrics.play .line-2 { animation-delay: 2.0s; }
-/* ... */
+## Edit and verify cues
+
+- [song.mjs](CongratulationsApp/wwwroot/js/song.mjs) is the single source for the 66 supplied lines, seven sections, voices and three confetti drops. Each line starts with `[startSeconds, text]`, relative to the **start of the official video**, including its studio pre-roll. Keep times increasing. Each chorus has its own words and `drop` time. Parentheses mark Quavo's replies in Chorus II; braces mark his replies in the final chorus.
+- A third entry on a line, e.g. `['phone', 'tv']`, changes the left and right charms until the next pair. Give every section an opening pair. Names match the `pin-` artwork in [StudioCharms.razor](CongratulationsApp/Pages/StudioCharms.razor).
+- [congrats.js](CongratulationsApp/wwwroot/js/congrats.js) follows the YouTube IFrame API clock or, only in silent mode, a local clock. Seeking restores the active line, prop and charms without firing missed drops. [desk.js](CongratulationsApp/wwwroot/js/desk.js) aligns the speaker and charm animations to that clock and playback speed using an estimated 1.949 seconds per measure. It never analyzes or alters YouTube audio. The light faders crossfade fixed tints; beats move the objects, not the brightness of the whole room.
+- `showers` lists approximate `[start, end)` intervals observed in the official cut, separate from the three title bursts. Paper turns and falls with the beat clock, freezes on pause and uses the light mix during the final chorus.
+- [Home.razor](CongratulationsApp/Pages/Home.razor) and [StudioProps.razor](CongratulationsApp/Pages/StudioProps.razor) define the stage and controls. Desk cues default to the scene ID and start; a scene's optional `props` list can change the control partway through without changing the lyric or section. These IDs match `data-prop` and populate the silent jump menu. Keep artwork and particles behind the unobstructed player.
+
+Run the timeline checks with Node.js:
+
+```sh
+node --test tests/song.test.mjs
 ```
 
-### Confetti Intensity
-Modify confetti density in `wwwroot/js/congrats.js`:
-```javascript
-spawnBurst(jx, jy, 110); // Third parameter controls particle count
-```
+The tests cover cue boundaries, voice attribution, seeking and replay, not synchronization with the recording. The timings are hand-authored and approximate. Check changes in the official player, particularly at verse handoffs, title words and the outro. Also test silent play, keyboard focus and reduced motion on a narrow screen.
 
-### Effect Modes
-Toggle between low-impact and intense experiences:
-- **Low Effects Mode**: Default starry background with reduced particles for better performance
-- **Malone Mode**: Full psychedelic experience with all intense visual effects enabled
+To check animation performance in **Malone Mode**, start a fresh silent show, scrub to **0:35** and let both speakers fire at **0:37**. From **1:08 to 1:16**, sweep both faders from end to end during the showers. Each side should fade independently without a flash or a pause in the falling paper. Keep fader styles on the affected surfaces and size the particle canvases on resize, not inside the animation loop.
 
-Use the toggle button in the top-right corner to switch modes.
+## Credits and rights
 
-### Background Effects
-Disable trippy effects for a calmer experience:
-```css
-@media (prefers-reduced-motion: reduce) {
-  /* Simplified animations automatically applied */
-}
-```
+The app by [James Montemagno](https://github.com/jamesmontemagno) uses Blazor WebAssembly, CSS and JavaScript. The code is MIT licensed. [Barlow Condensed and Mr Dafoe](CongratulationsApp/wwwroot/fonts/) and [canvas-confetti](CongratulationsApp/wwwroot/lib/canvas-confetti/LICENSE.txt) are bundled with their own licenses.
 
-## 🌟 Effects Breakdown
-
-### Effect Modes
-**Low Effects Mode (Default)**
-- Simple starry night background with gentle gradients
-- Reduced confetti particles (30% of full intensity)
-- Subtle sparkle animations with reduced parallax
-- Toned-down text effects while maintaining readability
-
-**Malone Mode**
-- Multi-layered animated gradients with color cycling
-- Full confetti intensity with complex particle systems  
-- Intense sparkle animations with full parallax effects
-- Psychedelic text effects with full intensity
-
-### Background Layers (Malone Mode)
-1. **Base Gradients**: Multiple animated linear gradients
-2. **Color Cycling**: Hue rotation with saturation/brightness changes
-3. **Floating Overlays**: Psychedelic radial and conic gradients
-4. **Aurora Effects**: Screen blend mode aurora swirls
-
-### Text Effects
-- **Gradient Ink**: Animated rainbow text coloring
-- **Dramatic Reveal**: Multi-stage fade/scale/blur animation
-- **Shimmer Sweep**: Light sweeps across important lines
-
-### Interactive Elements
-- **Global Confetti**: Click/tap anywhere for particle bursts
-- **Parallax Sparkles**: Mouse-reactive twinkling background
-- **Synced Effects**: Confetti automatically triggers on "Congratulations"
-
-## 📱 Browser Support
-
-- ✅ Chrome/Edge (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Mobile browsers
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests! This project celebrates creativity and pushing web animation boundaries.
-
-## 📄 License
-
-MIT License - feel free to use this for your own celebration pages!
-
-## 🎯 Inspiration
-
-Built to celebrate achievements and success with style. Sometimes you just need to say "**Congratulations**" in the most epic way possible.
-
----
-
-**Made with 💜 by [James Montemagno](https://github.com/jamesmontemagno)**
-
-*We made it* ✨
+The song, lyrics and official video are not covered by the code license. No recording or video footage is bundled. Embedded playback uses YouTube API Services and is subject to the [YouTube Terms of Service](https://www.youtube.com/t/terms) and [Google Privacy Policy](https://policies.google.com/privacy).
