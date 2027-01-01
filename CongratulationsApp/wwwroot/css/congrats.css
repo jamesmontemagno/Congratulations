@@ -485,12 +485,10 @@ body:has(.studio, .loading-progress) {
   .actions { gap: .65rem; }
   .key { min-height: 3rem; font-size: .9375rem; padding-inline: .95em; }
   .studio .disclosure { max-width: 75vw; text-wrap: balance; }
-  .video-well { width: min(96%, max(22.25rem, calc((100svh - var(--bar-height) - var(--desk-height) - var(--foot-height) - var(--cue-height)) * 16 / 9))); }
   .cue { flex: 1; padding-top: 1.875rem; background: radial-gradient(ellipse, #08090b 12%, #08090bc9 53%, transparent 80%); }
   [data-mode="video"] { --cue-height: clamp(8.75rem, 17svh, 12rem); }
   #vocals { max-width: 91vw; }
   #line { font-size: clamp(1.45rem, min(7.4vw, 3.6svh), 2.5rem); }
-  [data-mode="video"] .speaker { display: none; }
   [data-mode="video"] #reprise { width: min(66vw, 15rem); }
   [data-mode="silent"] #line { font-size: clamp(2rem, min(8.75vw, 7svh), 3.5rem); }
   .transport { gap: .45rem; }
@@ -527,12 +525,53 @@ body:has(.studio, .loading-progress) {
   .studio .disclosure { margin-top: .65rem; }
   [data-mode="silent"] #reprise { width: min(70vw, 100svh); }
   [data-mode="silent"] #replay { margin-top: 1rem; }
-  [data-mode="video"] .show { flex-direction: row; }
-  [data-mode="video"] .speaker { display: none; }
-  .video-well { width: min(52%, max(355px, calc((100svh - var(--bar-height) - var(--desk-height) - var(--foot-height)) * 16 / 9))); flex-shrink: 0; }
-  [data-mode="video"] .cue { flex: 1; align-self: stretch; min-width: 0; }
-  [data-mode="video"] .charm { --size: clamp(44px, min(16cqw, 26cqh), 5rem); --inset: max(.5rem, 12cqw - var(--size) / 2); }
   #vocals, #reprise { max-width: 100%; }
+}
+
+/* Share the player row with both speakers without covering the iframe or the lyrics. */
+@media (max-width: 760px), (max-height: 590px) and (min-aspect-ratio: 3/2) {
+  [data-mode="video"] .booth {
+    --wing: minmax(0, max(60px, 16%));
+    display: grid;
+    grid-template:
+      "bar bar bar" auto
+      "left player right" auto
+      "cue cue cue" 1fr
+      / var(--wing) minmax(200px, 1fr) var(--wing);
+  }
+  [data-mode="video"] .studio-bar { grid-area: bar; }
+  [data-mode="video"] .show {
+    grid-area: 2 / 1 / -1 / -1;
+    display: grid;
+    grid-template: subgrid / subgrid;
+  }
+  .video-well {
+    grid-area: player;
+    justify-self: center;
+    width: min(100%, max(200px, 100svh - var(--bar-height) - var(--desk-height) - var(--foot-height) - var(--cue-height)) * 16 / 9);
+  }
+  [data-mode="video"] .cue { grid-area: cue; align-self: stretch; min-width: 0; }
+  [data-mode="video"] .speaker {
+    position: relative;
+    inset: auto;
+    place-self: center;
+    width: 94%;
+    outline-offset: 0;
+  }
+  [data-mode="video"] .speaker.left { grid-area: left; }
+  [data-mode="video"] .speaker.right { grid-area: right; }
+}
+@media (min-width: 540px) and (max-height: 590px) and (min-aspect-ratio: 3/2) {
+  [data-mode="video"] .booth {
+    --wing: clamp(60px, 10%, 8rem);
+    grid-template:
+      "bar bar bar bar" auto
+      "left player cue right" 1fr
+      / var(--wing) minmax(200px, 1fr) minmax(0, 1fr) var(--wing);
+  }
+  .video-well { --cue-height: 0px; }
+  [data-mode="video"] .cue { padding: 2.75rem .5rem .5rem; }
+  [data-mode="video"] .charm { --size: clamp(44px, min(16cqw, 26cqh), 5rem); --inset: max(.5rem, 12cqw - var(--size) / 2); top: .5rem; }
 }
 @media (max-height: 590px) and (min-width: 550px) {
   [data-mode="silent"] .cue { min-height: 9.25rem; padding-top: .5rem; }
